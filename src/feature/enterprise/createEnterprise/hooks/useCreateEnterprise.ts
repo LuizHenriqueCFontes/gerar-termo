@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { enterpriseService } from "../../service/enterpriseService";
 
 export function useCreateEnterprise() {
-    const [enterpriseData, setEnterpriseData] = useState<CreateEnterpriseRequestDTO>({legalName: "", cnpj: "", cep: "", city: "", state: ""});
+    const [enterpriseData, setEnterpriseData] = useState<CreateEnterpriseRequestDTO>({legalName: "", cnpj: "", address: "", cep: "", city: "", state: ""});
 
     const handleSetEnterpriseData = (field: keyof CreateEnterpriseRequestDTO, value: string) => (
         setEnterpriseData((prev) => ({

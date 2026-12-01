@@ -1,8 +1,8 @@
 import type { EmployeRequestDTO } from "./employeRequestDTO"
-import type { EquipmentRequestDTO } from "./EquipmentRequestDTO"
+import type { EquipmentRequestDTO } from "./equipmentRequestDTO"
 
 export type GenerateTermRequestDTO = {
-    idEnterprise: String,
+    idEnterprise: string,
     employe: EmployeRequestDTO,
     equipment: EquipmentRequestDTO
 }
