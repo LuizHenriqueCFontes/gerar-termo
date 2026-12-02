@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { EmployeRequestDTO } from "../types/employeRequestDTO";
 import type { EquipmentRequestDTO } from "../types/equipmentRequestDTO";
+import { useMutation } from "@tanstack/react-query";
+import { termGenerateService } from "../service/termGenerateService";
 
 export function useTermGenerate() {
     const [employeData, setEmployeData] = useState<EmployeRequestDTO>({name: "", cpf: "", address: ""});
@@ -21,11 +23,17 @@ export function useTermGenerate() {
         }))
     );
 
+    const termGenerate = useMutation({
+        mutationFn: termGenerateService.generateTerm
+    });
+
     return {
         employeData,
         handleSetEmployeData,
 
         equipmentData,
-        handleSetEquipmentData
+        handleSetEquipmentData,
+
+        termGenerate: termGenerate.mutateAsync
     }
 }

@@ -1,10 +1,10 @@
 import { api } from "../../../service/api";
-import type { EquipmentRequestDTO } from "../types/equipmentRequestDTO";
+import type { GenerateTermRequestDTO } from "../types/generateTermRequestDTO";
 
 const BASE_ENDPOINT = "/terms";
 
 export const termGenerateService = {
-    generateTerm: async (request: EquipmentRequestDTO): Promise<Blob> => {
+    generateTerm: async (request: GenerateTermRequestDTO): Promise<Blob> => {
 
         const endpoint = `${BASE_ENDPOINT}/generate`;
 
