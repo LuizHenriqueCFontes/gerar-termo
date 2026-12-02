@@ -1,14 +1,24 @@
-import { FileText, IdCard, User, UserGroup } from "lucide-react";
+import { FilePlusCorner, FileText, House, IdCard, Monitor, PackageSearch, User, UserGroup, Zap } from "lucide-react";
 import { Input } from "../../../shared/components/Input/Input";
 import { useTermGenerate } from "../hooks/useTermGenerate";
+import { useListEnterprise } from "../../enterprise/listEnterprise/hooks/useListEnterprise";
+import Select from "../../../shared/components/Select/Select";
+import { useState } from "react";
+import { Button } from "../../../shared/components/Button/Button";
 
 export default function TermGenerate() {
 
-    const { handleSetEmployeData, employeData } = useTermGenerate();
+    const { handleSetEmployeData, employeData, handleSetEquipmentData, equipmentData } = useTermGenerate();
+
+    const [enterprise, setEnterprise] = useState("");
+
+    const { listEnterprise } = useListEnterprise();
 
 
     return(
         <section>
+            <title>Gerar Termo</title>
+
             <div>
                 <FileText />
 
@@ -42,10 +52,46 @@ export default function TermGenerate() {
                     value={employeData.cpf}
                     onChange={(value) => handleSetEmployeData("cpf", value)}/>
 
-                    
+                    <Select id="enterprise" placeholder="Selecione uma empresa" value={enterprise} onChangeValue={setEnterprise} options={
+                        listEnterprise.map((enterprise) => ({
+                            label: enterprise.legalName,
+                            value: enterprise.idEnterprise
+                        }))
+                    }/>
 
+                    <Input id="address"
+                    label="Endereço do Colaborador"
+                    required
+                    icon={House}
+                    placeholder="Digite o endereço completo"
+                    value={employeData.address}
+                    onChange={(value) => handleSetEmployeData("address", value)}/>
 
+                    <hr />
 
+                    <div>
+                        <Monitor />
+
+                        <h1>Dados do equipamento</h1>
+                    </div>
+
+                    <Input id="modelEquipment"
+                    label="Modelo do Equipamento"
+                    required
+                    icon={PackageSearch}
+                    placeholder="Informe o modelo do equipamento"
+                    value={equipmentData.notebookModel}
+                    onChange={(value) => handleSetEquipmentData("notebookModel", value)}/>
+
+                    <Input id="chargeEquipment"
+                    label="Fonte do equipamento"
+                    required
+                    icon={Zap}
+                    placeholder="Informe a fonte do equipamento"
+                    value={equipmentData.notebookChager}
+                    onChange={(value) => handleSetEquipmentData("notebookChager", value)}/>
+
+                    <Button variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
 
                 </form>
             </div>
