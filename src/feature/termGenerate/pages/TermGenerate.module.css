@@ -1,0 +1,29 @@
+.container{
+    padding: 12px;
+}
+
+
+.titleContainer{
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.iconTitle {
+    width: 55px;
+    height: 55px;
+    color: var(--primary-color);
+}
+
+.title {
+    color: var(--title-color);
+    font-size: 1.1em;
+    font-weight: 700;
+    padding-bottom: 7px;
+}
+
+.descriptionTitle {
+    color: var(--informations-color);
+    font-size: 0.85em;
+    font-weight: 580;
+}

@@ -6,6 +6,7 @@ import Select from "../../../shared/components/Select/Select";
 import { useState } from "react";
 import { Button } from "../../../shared/components/Button/Button";
 import { handleTermGenerate } from "../action/handleTermGenerate";
+import styles from "./TermGenerate.module.css";
 
 export default function TermGenerate() {
 
@@ -23,15 +24,17 @@ export default function TermGenerate() {
 
 
     return(
-        <section>
+        <section className={styles.container}>
             <title>Gerar Termo</title>
 
-            <div>
-                <FileText />
+            <div className={styles.titleContainer}>
+                <div>
+                    <FileText className={styles.iconTitle}/>
+                </div>
 
                 <div>
-                    <h1>Emitir Termo de Responsabilidade</h1>
-                    <p>Preencha as informações abaixo para gerar o termo de responsabilidade do equipamento</p>
+                    <h1 className={styles.title}>Emitir Termo de Responsabilidade</h1>
+                    <p className={styles.descriptionTitle}>Preencha as informações abaixo para gerar o termo de responsabilidade do equipamento</p>
                 </div>
             </div>
 
@@ -95,8 +98,8 @@ export default function TermGenerate() {
                     required
                     icon={Zap}
                     placeholder="Informe a fonte do equipamento"
-                    value={equipmentData.notebookChager}
-                    onChange={(value) => handleSetEquipmentData("notebookChager", value)}/>
+                    value={equipmentData.notebookCharger}
+                    onChange={(value) => handleSetEquipmentData("notebookCharger", value)}/>
 
                     <Button type="submit" variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
 

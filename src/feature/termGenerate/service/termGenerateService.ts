@@ -8,7 +8,9 @@ export const termGenerateService = {
 
         const endpoint = `${BASE_ENDPOINT}/generate`;
 
-        const { data } = await api.post<Promise<Blob>>(endpoint, request);
+        const { data } = await api.post<Promise<Blob>>(endpoint, request, {
+            responseType: "blob"
+        });
 
         return data;
     }

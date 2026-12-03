@@ -7,7 +7,7 @@ import { termGenerateService } from "../service/termGenerateService";
 export function useTermGenerate() {
     const [employeData, setEmployeData] = useState<EmployeRequestDTO>({name: "", cpf: "", address: ""});
 
-    const [equipmentData, setEquipmentData] = useState<EquipmentRequestDTO>({notebookModel: "", notebookChager: ""});
+    const [equipmentData, setEquipmentData] = useState<EquipmentRequestDTO>({notebookModel: "", notebookCharger: ""});
 
     const handleSetEmployeData = (field: keyof EmployeRequestDTO, value: string) => (
         setEmployeData((prev) => ({
