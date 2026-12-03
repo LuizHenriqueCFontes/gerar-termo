@@ -5,14 +5,21 @@ import { useListEnterprise } from "../../enterprise/listEnterprise/hooks/useList
 import Select from "../../../shared/components/Select/Select";
 import { useState } from "react";
 import { Button } from "../../../shared/components/Button/Button";
+import { handleTermGenerate } from "../action/handleTermGenerate";
 
 export default function TermGenerate() {
 
-    const { handleSetEmployeData, employeData, handleSetEquipmentData, equipmentData } = useTermGenerate();
+    const { handleSetEmployeData, employeData, handleSetEquipmentData, equipmentData, termGenerate } = useTermGenerate();
 
     const [enterprise, setEnterprise] = useState("");
 
     const { listEnterprise } = useListEnterprise();
+
+    async function submitTerm(event: React.SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        await handleTermGenerate(enterprise, employeData, equipmentData, termGenerate);
+    }
 
 
     return(
@@ -35,7 +42,7 @@ export default function TermGenerate() {
                     <h1>Dados do Colaborador</h1>
                 </div>
 
-                <form>
+                <form onSubmit={(event) => submitTerm(event)}>
                     <Input id="name"
                     label="Nome do Colaborador"
                     required
@@ -91,7 +98,7 @@ export default function TermGenerate() {
                     value={equipmentData.notebookChager}
                     onChange={(value) => handleSetEquipmentData("notebookChager", value)}/>
 
-                    <Button variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
+                    <Button type="submit" variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
 
                 </form>
             </div>
