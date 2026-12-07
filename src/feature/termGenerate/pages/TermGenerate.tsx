@@ -39,13 +39,15 @@ export default function TermGenerate() {
             </div>
 
             <div>
-                <div>
-                    <UserGroup />
+                <div className={`${styles.formContainer} ${styles.employeContainer}`}>
+                    <div>
+                        <UserGroup className={styles.formIcon}/>
+                    </div>
 
-                    <h1>Dados do Colaborador</h1>
+                    <h1 className={styles.formTitle}>Dados do Colaborador</h1>
                 </div>
 
-                <form onSubmit={(event) => submitTerm(event)}>
+                <form className={styles.form} onSubmit={(event) => submitTerm(event)}>
                     <Input id="name"
                     label="Nome do Colaborador"
                     required
@@ -77,12 +79,14 @@ export default function TermGenerate() {
                     value={employeData.address}
                     onChange={(value) => handleSetEmployeData("address", value)}/>
 
-                    <hr />
+                    <hr className={styles.divider}/>
 
-                    <div>
-                        <Monitor />
+                    <div className={styles.formContainer}>
+                        <div>
+                            <Monitor className={styles.formIcon}/>
+                        </div>
 
-                        <h1>Dados do equipamento</h1>
+                        <h1 className={styles.formTitle}>Dados do equipamento</h1>
                     </div>
 
                     <Input id="modelEquipment"

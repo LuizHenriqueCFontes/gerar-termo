@@ -1,5 +1,5 @@
 .container{
-    padding: 12px;
+    padding: 10px;
 }
 
 
@@ -7,23 +7,56 @@
     display: flex;
     align-items: center;
     gap: 23px;
+    margin-bottom: 15px;
 }
 
 .iconTitle {
     width: 55px;
     height: 55px;
-    color: var(--primary-color);
+    color: var(--alternative-color);
 }
 
 .title {
     color: var(--title-color);
-    font-size: 1.1em;
-    font-weight: 700;
+    font-size: 1.12em;
+    font-weight: 800;
     padding-bottom: 7px;
+}
+
+.employeContainer{
+    margin-bottom: 7px;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .descriptionTitle {
     color: var(--informations-color);
-    font-size: 0.85em;
+    font-size: 0.89em;
     font-weight: 580;
+}
+
+.formContainer{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.formIcon {
+    width: 27px;
+    height: 27px;
+    color: var(--alternative-color);
+}
+
+.formTitle{
+    font-size: 1.2em;
+    color: var(--title-color);
+}
+
+.divider{
+    border-top: 1px solid var(--border-color); 
+    margin: 15px 0 7px 0;
 }
