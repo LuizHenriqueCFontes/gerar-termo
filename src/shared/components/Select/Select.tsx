@@ -12,7 +12,8 @@ interface Select {
     value?: string,
     onChangeValue?: (value: string) => void,
     placeholder?: string,
-    options?: OptionType[]
+    options?: OptionType[],
+    className?: string
 }
 
 export default function Select(props: Select) {
@@ -27,7 +28,7 @@ export default function Select(props: Select) {
             </SelectRadix.Trigger>
 
             <SelectRadix.Portal>
-                <SelectRadix.Content className={styles.content}>
+                <SelectRadix.Content className={`${styles.content} ${props.className ?? ""}`}>
 
                     <SelectRadix.Viewport className={styles.viewport}>
                         {props.options?.map((option) => (

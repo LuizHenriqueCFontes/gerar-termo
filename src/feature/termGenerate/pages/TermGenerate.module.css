@@ -60,3 +60,38 @@
     border-top: 1px solid var(--border-color); 
     margin: 15px 0 7px 0;
 }
+
+.divContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.divContainer > *{
+    flex: 1;
+}
+
+.selectContainer{
+    display: flex;
+    flex-direction: column;
+}
+
+.labelContainer{
+    font-weight: bold;
+    display: block;
+    margin-bottom: 7px;
+    font-size: 0.9em;
+    color: var(--title-color);
+    font-weight: 530;
+}
+
+.span{
+   color: var( --red-color); 
+}
+
+@media screen and (min-width: 768px) {
+    .divContainer{
+        flex-direction: row;
+    }
+}

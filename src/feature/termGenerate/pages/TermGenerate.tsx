@@ -48,36 +48,44 @@ export default function TermGenerate() {
                 </div>
 
                 <form className={styles.form} onSubmit={(event) => submitTerm(event)}>
-                    <Input id="name"
-                    label="Nome do Colaborador"
-                    required
-                    icon={User}
-                    placeholder="Digite o nome completo"
-                    value={employeData.name}
-                    onChange={(value) => handleSetEmployeData("name", value)}/>
+                    <div className={styles.divContainer}>
+                        <Input id="name"
+                        label="Nome do Colaborador"
+                        required
+                        icon={User}
+                        placeholder="Digite o nome completo"
+                        value={employeData.name}
+                        onChange={(value) => handleSetEmployeData("name", value)}/>
 
-                    <Input id="cpf"
-                    label="CPF do Colaborador"
-                    required
-                    icon={IdCard}
-                    placeholder="Digite o CPF"
-                    value={employeData.cpf}
-                    onChange={(value) => handleSetEmployeData("cpf", value)}/>
+                        <Input id="cpf"
+                        label="CPF do Colaborador"
+                        required
+                        icon={IdCard}
+                        placeholder="Digite o CPF"
+                        value={employeData.cpf}
+                        onChange={(value) => handleSetEmployeData("cpf", value)}/>
+                    </div>
 
-                    <Select id="enterprise" placeholder="Selecione uma empresa" value={enterprise} onChangeValue={setEnterprise} options={
-                        listEnterprise.map((enterprise) => ({
-                            label: enterprise.legalName,
-                            value: enterprise.idEnterprise
-                        }))
-                    }/>
+                    <div className={styles.divContainer}>
+                        <div className={styles.selectContainer}>
+                            <label className={styles.labelContainer} htmlFor="enterprise">Empresa <span className={styles.span}>*</span></label>
 
-                    <Input id="address"
-                    label="Endereço do Colaborador"
-                    required
-                    icon={House}
-                    placeholder="Digite o endereço completo"
-                    value={employeData.address}
-                    onChange={(value) => handleSetEmployeData("address", value)}/>
+                            <Select className={styles.select} id="enterprise" placeholder="Selecione uma empresa" value={enterprise} onChangeValue={setEnterprise} options={
+                                listEnterprise.map((enterprise) => ({
+                                    label: enterprise.legalName,
+                                    value: enterprise.idEnterprise
+                                }))
+                            }/>
+                        </div>
+
+                        <Input id="address"
+                        label="Endereço do Colaborador"
+                        required
+                        icon={House}
+                        placeholder="Digite o endereço completo"
+                        value={employeData.address}
+                        onChange={(value) => handleSetEmployeData("address", value)}/>
+                    </div>
 
                     <hr className={styles.divider}/>
 
@@ -89,21 +97,22 @@ export default function TermGenerate() {
                         <h1 className={styles.formTitle}>Dados do equipamento</h1>
                     </div>
 
-                    <Input id="modelEquipment"
-                    label="Modelo do Equipamento"
-                    required
-                    icon={PackageSearch}
-                    placeholder="Informe o modelo do equipamento"
-                    value={equipmentData.notebookModel}
-                    onChange={(value) => handleSetEquipmentData("notebookModel", value)}/>
-
-                    <Input id="chargeEquipment"
-                    label="Fonte do equipamento"
-                    required
-                    icon={Zap}
-                    placeholder="Informe a fonte do equipamento"
-                    value={equipmentData.notebookCharger}
-                    onChange={(value) => handleSetEquipmentData("notebookCharger", value)}/>
+                    <div className={styles.divContainer}>
+                        <Input id="modelEquipment"
+                        label="Modelo do Equipamento"
+                        required
+                        icon={PackageSearch}
+                        placeholder="Informe o modelo do equipamento"
+                        value={equipmentData.notebookModel}
+                        onChange={(value) => handleSetEquipmentData("notebookModel", value)}/>
+                        <Input id="chargeEquipment"
+                        label="Fonte do equipamento"
+                        required
+                        icon={Zap}
+                        placeholder="Informe a fonte do equipamento"
+                        value={equipmentData.notebookCharger}
+                        onChange={(value) => handleSetEquipmentData("notebookCharger", value)}/>
+                    </div>
 
                     <Button type="submit" variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
 
