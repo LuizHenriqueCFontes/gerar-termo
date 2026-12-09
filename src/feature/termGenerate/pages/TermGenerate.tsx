@@ -114,7 +114,7 @@ export default function TermGenerate() {
                         onChange={(value) => handleSetEquipmentData("notebookCharger", value)}/>
                     </div>
 
-                    <Button type="submit" variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
+                    <Button className={styles.btn} type="submit" variant="primary" icon={FilePlusCorner}>Gerar Termo</Button>
 
                 </form>
             </div>

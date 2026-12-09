@@ -1,5 +1,5 @@
 import styles from "./SidebarLinks.module.css";
-import {BookOpen, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useMediaQuery } from "../../../hooks/useMediaQuery";
 
 interface SidebarLinks {
@@ -17,10 +17,7 @@ export default function SidebarLinks(props: SidebarLinks) {
             <div>
                 <div className={styles.logoContainer}>
                     <div className={`${styles.titleLogoContainer}`}>
-                        <div className={styles.logoIconContainer}>
-                            <BookOpen className={styles.logoIcon}/>
-                        </div>
-                        <h1 className={styles.logoTitle}>Biblioteca</h1>
+                        <h1 className={styles.logoTitle}>Grupo Primavia</h1>
                     </div>
 
                     {!isDesktop && 

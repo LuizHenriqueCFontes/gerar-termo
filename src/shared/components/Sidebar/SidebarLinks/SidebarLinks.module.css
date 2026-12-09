@@ -9,17 +9,16 @@
 .logoContainer{
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 15px;
-    padding: 0 0 22px 20px
+    justify-content: center;
+    padding-bottom: 25px;
 }
 
 .titleLogoContainer {
+    padding-top: 41.7px;
     display: flex;
-    gap: 15px;
     align-items: center;
     justify-content: center;
-    padding-top: 30px;
 }
 
 .logoIconContainer{

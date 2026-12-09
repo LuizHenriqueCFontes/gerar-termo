@@ -1,4 +1,4 @@
-//import logo from "../../../assets/logo/logo.png";
+import logo from "../../../assets/logo/logo.png";
 import styles from "./Logo.module.css";
 
 interface Logo {
@@ -8,6 +8,6 @@ interface Logo {
 
 export default function Logo(props: Logo){
     return(
-        <img onClick={props.onClick} /*src={logo}*/ className={`${styles.logo} ${props.className ?? ""}`} alt="Logo da empresa" />
+        <img onClick={props.onClick} src={logo} className={`${styles.logo} ${props.className ?? ""}`} alt="Logo da empresa" />
     );
 }
