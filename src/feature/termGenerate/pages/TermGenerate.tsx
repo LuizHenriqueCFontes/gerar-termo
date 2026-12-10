@@ -73,6 +73,7 @@ export default function TermGenerate() {
                             <Select className={styles.select} id="enterprise" placeholder="Selecione uma empresa" value={enterprise} onChangeValue={setEnterprise} options={
                                 listEnterprise.map((enterprise) => ({
                                     label: enterprise.legalName,
+                                    secondLabel: enterprise.cnpj,
                                     value: enterprise.idEnterprise
                                 }))
                             }/>

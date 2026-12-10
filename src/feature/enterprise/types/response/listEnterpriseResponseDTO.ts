@@ -1,4 +1,5 @@
 export type ListEnterpriseResponseDTO = {
     idEnterprise: string,
-    legalName: string
+    legalName: string,
+    cnpj: string
 }

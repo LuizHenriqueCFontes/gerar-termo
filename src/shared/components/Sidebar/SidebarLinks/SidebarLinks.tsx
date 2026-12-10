@@ -1,6 +1,7 @@
 import styles from "./SidebarLinks.module.css";
-import { X } from "lucide-react";
+import { BuildingComplex, FileText, X } from "lucide-react";
 import { useMediaQuery } from "../../../hooks/useMediaQuery";
+import { Link } from "react-router-dom";
 
 interface SidebarLinks {
     onClick?: () => void
@@ -30,7 +31,13 @@ export default function SidebarLinks(props: SidebarLinks) {
                 <hr className={`${styles.divider}`}/>
 
                 <ul className={styles.listContainer}>
-                    
+                    <li onClick={props.onClick} className={styles.linkContent}>
+                        <Link className={styles.link} to={"/empresa/criar"}> <BuildingComplex className={styles.linkIcon}/> Empresas </Link>
+                    </li>
+
+                    <li onClick={props.onClick} className={styles.linkContent}>
+                        <Link className={styles.link} to={"/"}> <FileText className={styles.linkIcon}/> Termo de Responsabilidade</Link>
+                    </li>
                 
                 </ul>
             </div>

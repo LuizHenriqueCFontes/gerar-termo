@@ -1,5 +1,6 @@
 .container{
     padding: 10px;
+    max-width: 1500px;
 }
 
 
@@ -96,7 +97,7 @@
     }
 
     .btn{
-        margin-left: auto;
-        width: 12%;
+        margin: 20px auto 0 auto;
+        width: 50%;
     }
 }

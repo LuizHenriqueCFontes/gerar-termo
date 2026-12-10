@@ -11,7 +11,7 @@ export default function AppRoutes() {
                 <Route path="/empresa/criar" element={<CreateEnterprise />}/>
 
 
-                <Route path="/termo/gerar" element={<TermGenerate />}/>
+                <Route path="/" element={<TermGenerate />}/>
             </Route>
 
         </Routes>

@@ -4,7 +4,8 @@ import styles from "./Select.module.css";
 
 interface OptionType {
     label?: string,
-    value: string
+    secondLabel?: string,
+    value: string,
 }
 
 interface Select {
@@ -34,7 +35,10 @@ export default function Select(props: Select) {
                         {props.options?.map((option) => (
                             <SelectRadix.Item className={styles.item} key={option.value} 
                                 value={option.value}>
-                                <SelectRadix.ItemText>{option.label}</SelectRadix.ItemText>
+                                <div>
+                                    <SelectRadix.ItemText>{option.label}</SelectRadix.ItemText>
+                                    <SelectRadix.ItemText>{option.secondLabel}</SelectRadix.ItemText>
+                                </div>
 
                                 <SelectRadix.ItemIndicator className={styles.itemIndicator} asChild>
                                     <Check />
