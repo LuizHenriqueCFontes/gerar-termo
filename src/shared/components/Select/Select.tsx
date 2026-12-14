@@ -35,9 +35,13 @@ export default function Select(props: Select) {
                         {props.options?.map((option) => (
                             <SelectRadix.Item className={styles.item} key={option.value} 
                                 value={option.value}>
-                                <div>
+                                <div className={styles.itemContent}>
                                     <SelectRadix.ItemText>{option.label}</SelectRadix.ItemText>
-                                    <SelectRadix.ItemText>{option.secondLabel}</SelectRadix.ItemText>
+                                    {option.secondLabel && (
+                                        <span className={styles.secondLabel}>
+                                        {option.secondLabel}
+                                        </span>
+                                    )}
                                 </div>
 
                                 <SelectRadix.ItemIndicator className={styles.itemIndicator} asChild>

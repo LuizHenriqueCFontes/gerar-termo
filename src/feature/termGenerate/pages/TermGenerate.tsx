@@ -103,14 +103,15 @@ export default function TermGenerate() {
                         label="Modelo do Equipamento"
                         required
                         icon={PackageSearch}
-                        placeholder="Informe o modelo do equipamento"
+                        placeholder="ex.: ASUS PROCESSADOR ADM RYZEN 5 40, 8GB DE MEMÓRIA RAM, SSD 256GB"
                         value={equipmentData.notebookModel}
                         onChange={(value) => handleSetEquipmentData("notebookModel", value)}/>
+
                         <Input id="chargeEquipment"
                         label="Fonte do equipamento"
                         required
                         icon={Zap}
-                        placeholder="Informe a fonte do equipamento"
+                        placeholder="ex.: ASUS ORIGINAL"
                         value={equipmentData.notebookCharger}
                         onChange={(value) => handleSetEquipmentData("notebookCharger", value)}/>
                     </div>

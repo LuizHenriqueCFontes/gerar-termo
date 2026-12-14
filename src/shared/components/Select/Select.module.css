@@ -73,6 +73,16 @@
   font-weight: 560;
 }
 
+.itemContent{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.secondLabel{
+  display: block;
+}
+
 .itemIndicator {
   display: inline-flex;
   align-items: center;

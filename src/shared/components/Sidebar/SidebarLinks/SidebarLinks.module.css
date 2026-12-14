@@ -101,12 +101,12 @@
     gap: 15px;
     transition: 0.3s;
     width: 100%;
-    font-size: 1.25em;
+    font-size: 1.18em;
 }
 
 .linkIcon{
-    min-width: 27px;
-    min-height: 27px;
+    min-width: 23px;
+    min-height: 23px;
     color: var(--informations-color);
     display: inline-block;
 }
