@@ -1,6 +1,8 @@
 import { api } from "../../../service/api";
 import type { CreateEnterpriseRequestDTO } from "../types/request/CreateEnterpriseRequestDTO";
+import type { EditEnterpriseRequestDTO } from "../types/request/editEnterpriseRequestDTO";
 import type { CreateEnterpriseResponseDTO } from "../types/response/createEnterpriseResponseDTO";
+import type { EditEnterpriseResponseDTO } from "../types/response/editEnterpriseResponseDTO";
 import type { ListEnterpriseResponseDTO } from "../types/response/listEnterpriseResponseDTO";
 
 const BASE_ENDPOINT = "/enterprise";
@@ -19,6 +21,15 @@ export const enterpriseService = {
         const endpoint = `${BASE_ENDPOINT}/list`;
 
         const { data } = await api.get<ListEnterpriseResponseDTO[]>(endpoint);
+
+        return data;
+    },
+
+    editEnterprise: async (idEnterprise: string, request: Partial<EditEnterpriseRequestDTO>): Promise<EditEnterpriseResponseDTO> => {
+    
+        const endpoint = `${BASE_ENDPOINT}/${idEnterprise}`;
+
+        const { data } =  await api.patch<EditEnterpriseResponseDTO>(endpoint, request);
 
         return data;
     }
