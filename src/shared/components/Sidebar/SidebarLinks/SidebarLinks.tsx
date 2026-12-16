@@ -32,7 +32,7 @@ export default function SidebarLinks(props: SidebarLinks) {
 
                 <ul className={styles.listContainer}>
                     <li onClick={props.onClick} className={styles.linkContent}>
-                        <Link className={styles.link} to={"/empresa/criar"}> <BuildingComplex className={styles.linkIcon}/> Empresas </Link>
+                        <Link className={styles.link} to={"/empresa/listar"}> <BuildingComplex className={styles.linkIcon}/> Empresas </Link>
                     </li>
 
                     <li onClick={props.onClick} className={styles.linkContent}>

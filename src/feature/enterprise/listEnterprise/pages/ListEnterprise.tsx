@@ -1,0 +1,80 @@
+import { Building2, Building, IdCard, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useListEnterprise } from "../hooks/useListEnterprise";
+import styles from "./ListEnterprise.module.css";
+
+export default function ListEnterprise() {
+    const { listEnterprise } = useListEnterprise();
+
+    return(
+        <section className={styles.container}>
+            <title>Empresas</title>
+
+            <div className={styles.header}>
+                <div className={styles.titleContainer}>
+                    <div className={styles.iconContainer}>
+                        <Building2 className={styles.titleIcon}/>
+                    </div>
+
+                    <div>
+                        <h1 className={styles.title}>Empresas</h1>
+                        <p className={styles.description}>Consulte as empresas cadastradas no sistema.</p>
+                    </div>
+                </div>
+
+                <Link to="/empresa/criar" className={styles.createLink}>
+                    <Plus className={styles.createIcon}/>
+                    Cadastrar empresa
+                </Link>
+            </div>
+
+            <hr className={styles.divider}/>
+
+            <div className={styles.listHeader}>
+                <h2 className={styles.listTitle}>Empresas cadastradas</h2>
+                <span className={styles.count}>
+                    {listEnterprise.length} {listEnterprise.length === 1 ? "empresa" : "empresas"}
+                </span>
+            </div>
+
+            {listEnterprise.length > 0 ? (
+                <div className={styles.tableContainer}>
+                    <table className={styles.table}>
+                        <thead>
+                            <tr>
+                                <th scope="col">Razão Social</th>
+                                <th scope="col">CNPJ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {listEnterprise.map((enterprise) => (
+                                <tr key={enterprise.idEnterprise}>
+                                    <td>
+                                        <span className={styles.companyName}>
+                                            <Building className={styles.rowIcon}/>
+                                            {enterprise.legalName}
+                                        </span>
+                                    </td>
+                                    <td>{enterprise.cnpj}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : (
+                <div className={styles.emptyState}>
+                    <div className={styles.emptyIconContainer}>
+                        <IdCard className={styles.emptyIcon}/>
+                    </div>
+                    <h3 className={styles.emptyTitle}>Nenhuma empresa cadastrada</h3>
+                    <p className={styles.emptyDescription}>
+                        Cadastre uma empresa para que ela apareça nesta listagem.
+                    </p>
+                    <Link to="/empresa/criar" className={styles.emptyLink}>
+                        Cadastrar primeira empresa
+                    </Link>
+                </div>
+            )}
+        </section>
+    );
+}

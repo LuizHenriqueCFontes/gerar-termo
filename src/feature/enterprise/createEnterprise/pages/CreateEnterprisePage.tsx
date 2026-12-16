@@ -4,6 +4,7 @@ import { useCreateEnterprise } from "../hooks/useCreateEnterprise";
 import { Button } from "../../../../shared/components/Button/Button";
 import { handleCreateEnterprise } from "../action/handleCreateEnterprise";
 import styles from "./CreateEnterprise.module.css";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateEnterprise() {
 
@@ -13,6 +14,12 @@ export default function CreateEnterprise() {
         event.preventDefault();
 
         handleCreateEnterprise(enterpriseData, createEnterprise);
+    }
+
+    const navigate = useNavigate();
+
+     function handleCancel() {
+        navigate("/empresa/listar");
     }
 
 
@@ -94,7 +101,7 @@ export default function CreateEnterprise() {
                 <div className={styles.btnContainer}>
                     <Button className={styles.btn} icon={Save} type="submit" variant="primary">Cadastrar  Empresa</Button>
 
-                    <Button icon={CornerUpRight} variant="secondary">Cancelar</Button>
+                    <Button onClick={handleCancel} icon={CornerUpRight} variant="secondary">Cancelar</Button>
                 </div>
             </form>
         </section>
