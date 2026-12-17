@@ -1,4 +1,4 @@
-import { Building2, Building, IdCard, Plus } from "lucide-react";
+import { Building2, Building, IdCard, Pencil, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useListEnterprise } from "../hooks/useListEnterprise";
 import styles from "./ListEnterprise.module.css";
@@ -44,6 +44,7 @@ export default function ListEnterprise() {
                             <tr>
                                 <th scope="col">Razão Social</th>
                                 <th scope="col">CNPJ</th>
+                                <th scope="col">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -56,6 +57,15 @@ export default function ListEnterprise() {
                                         </span>
                                     </td>
                                     <td>{enterprise.cnpj}</td>
+                                    <td>
+                                        <Link
+                                            to={`/empresa/editar/${enterprise.idEnterprise}`}
+                                            className={styles.editLink}
+                                        >
+                                            <Pencil className={styles.editIcon}/>
+                                            Editar
+                                        </Link>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>

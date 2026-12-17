@@ -2,6 +2,7 @@ import { api } from "../../../service/api";
 import type { CreateEnterpriseRequestDTO } from "../types/request/CreateEnterpriseRequestDTO";
 import type { EditEnterpriseRequestDTO } from "../types/request/editEnterpriseRequestDTO";
 import type { CreateEnterpriseResponseDTO } from "../types/response/createEnterpriseResponseDTO";
+import type { DetailsEnterpriseResponseDTO } from "../types/response/detailsEnterpriseResponseDTO";
 import type { EditEnterpriseResponseDTO } from "../types/response/editEnterpriseResponseDTO";
 import type { ListEnterpriseResponseDTO } from "../types/response/listEnterpriseResponseDTO";
 
@@ -21,6 +22,14 @@ export const enterpriseService = {
         const endpoint = `${BASE_ENDPOINT}/list`;
 
         const { data } = await api.get<ListEnterpriseResponseDTO[]>(endpoint);
+
+        return data;
+    },
+
+    enterpriseDetails: async (idEnterprise: string): Promise<DetailsEnterpriseResponseDTO> => {
+        const endpoint = `${BASE_ENDPOINT}/${idEnterprise}`;
+
+        const { data } = await api.get<DetailsEnterpriseResponseDTO>(endpoint);
 
         return data;
     },

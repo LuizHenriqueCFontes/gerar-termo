@@ -139,6 +139,24 @@
     flex-shrink: 0;
 }
 
+.editLink{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary-color);
+    font-weight: 550;
+    text-decoration: none;
+}
+
+.editLink:hover{
+    color: var(--alternative-color);
+}
+
+.editIcon{
+    width: 16px;
+    height: 16px;
+}
+
 .emptyState{
     display: flex;
     flex-direction: column;
