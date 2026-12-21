@@ -196,6 +196,50 @@
     font-size: 0.9em;
 }
 
+.pagination{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.paginationButton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--contrast-primary-color);
+    color: var(--primary-color);
+    font-size: 0.85em;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.paginationButton:hover:not(:disabled){
+    background-color: var(--tertiary-color);
+}
+
+.paginationButton:disabled{
+    color: var(--informations-color);
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.paginationIcon{
+    width: 17px;
+    height: 17px;
+}
+
+.paginationInfo{
+    color: var(--informations-color);
+    font-size: 0.85em;
+    text-align: center;
+}
+
 @media screen and (min-width: 768px){
     .header{
         flex-direction: row;

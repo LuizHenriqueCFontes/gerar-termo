@@ -1,10 +1,13 @@
 import { api } from "../../../service/api";
+import type { Pageable } from "../../../shared/types/pageable";
+import type { PageResponse } from "../../../shared/types/pageResponse";
 import type { CreateEnterpriseRequestDTO } from "../types/request/CreateEnterpriseRequestDTO";
 import type { EditEnterpriseRequestDTO } from "../types/request/editEnterpriseRequestDTO";
 import type { CreateEnterpriseResponseDTO } from "../types/response/createEnterpriseResponseDTO";
 import type { DetailsEnterpriseResponseDTO } from "../types/response/detailsEnterpriseResponseDTO";
 import type { EditEnterpriseResponseDTO } from "../types/response/editEnterpriseResponseDTO";
 import type { ListEnterpriseResponseDTO } from "../types/response/listEnterpriseResponseDTO";
+import type { PageListEnterpriseResponseDTO } from "../types/response/pageListEnterpriseResponseDTO";
 
 const BASE_ENDPOINT = "/enterprise";
 
@@ -32,6 +35,20 @@ export const enterpriseService = {
         const { data } = await api.get<DetailsEnterpriseResponseDTO>(endpoint);
 
         return data;
+    },
+
+    pageListEnterprise: async (pageable?: Pageable): Promise<PageResponse<PageListEnterpriseResponseDTO>> => {
+      const endpoint = `${BASE_ENDPOINT}/page`;
+
+      const { data } = await api.get<PageResponse<PageListEnterpriseResponseDTO>>(endpoint, {
+        params: {
+            page: pageable?.page,
+            size: pageable?.size
+        }
+      })
+
+      return data;
+        
     },
 
     editEnterprise: async (idEnterprise: string, request: Partial<EditEnterpriseRequestDTO>): Promise<EditEnterpriseResponseDTO> => {
