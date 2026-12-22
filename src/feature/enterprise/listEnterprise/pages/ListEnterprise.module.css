@@ -139,6 +139,12 @@
     flex-shrink: 0;
 }
 
+.actions{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .editLink{
     display: inline-flex;
     align-items: center;
@@ -153,6 +159,26 @@
 }
 
 .editIcon{
+    width: 16px;
+    height: 16px;
+}
+
+.deleteButton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background-color: transparent;
+    color: #c62828;
+    cursor: pointer;
+}
+
+.deleteButton:hover{
+    color: #8e0000;
+}
+
+.deleteIcon{
     width: 16px;
     height: 16px;
 }

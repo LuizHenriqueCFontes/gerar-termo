@@ -58,6 +58,12 @@ export const enterpriseService = {
         const { data } =  await api.patch<EditEnterpriseResponseDTO>(endpoint, request);
 
         return data;
+    },
+
+    deteleteEnterprise: async (idEnterprise: string): Promise<void> => {
+        const endpoint = `${BASE_ENDPOINT}/${idEnterprise}`;
+
+        api.delete<void>(endpoint);
     }
 
 

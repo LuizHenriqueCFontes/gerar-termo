@@ -33,7 +33,7 @@ export function useEditEnterprise(enterprise: DetailsEnterpriseResponseDTO) {
 
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: ["listEnterprise"]
+                queryKey: ["pageListEnterprise"]
             });
 
             queryClient.invalidateQueries({

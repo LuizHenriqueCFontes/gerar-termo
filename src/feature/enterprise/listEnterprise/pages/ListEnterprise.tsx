@@ -5,11 +5,13 @@ import {
     ChevronRight,
     IdCard,
     Pencil,
-    Plus
+    Plus,
+    Trash2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useListEnterprise } from "../hooks/useListEnterprise";
+import { handleDeleteEnterprise } from "../action/handleDeleteEnterprise";
 import { Loading } from "../../../../shared/components/Loading/Loading";
 import styles from "./ListEnterprise.module.css";
 
@@ -18,8 +20,9 @@ const PAGE_SIZE = 10;
 export default function ListEnterprise() {
     const [page, setPage] = useState(0);
     const {
-        listEnterprise,
+        pageListEnterprise,
         loadingEnterprise,
+        deleteEnterprise,
         first,
         last,
         number,
@@ -62,7 +65,7 @@ export default function ListEnterprise() {
                         </span>
                     </div>
 
-                    {listEnterprise.length > 0 ? (
+                    {pageListEnterprise.length > 0 ? (
                         <div className={styles.tableContainer}>
                             <table className={styles.table}>
                                 <thead>
@@ -73,7 +76,7 @@ export default function ListEnterprise() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {listEnterprise.map((enterprise) => (
+                                    {pageListEnterprise.map((enterprise) => (
                                         <tr key={enterprise.idEnterprise}>
                                             <td>
                                                 <span className={styles.companyName}>
@@ -83,13 +86,28 @@ export default function ListEnterprise() {
                                             </td>
                                             <td>{enterprise.cnpj}</td>
                                             <td>
-                                                <Link
-                                                    to={`/empresa/editar/${enterprise.idEnterprise}`}
-                                                    className={styles.editLink}
-                                                >
-                                                    <Pencil className={styles.editIcon}/>
-                                                    Editar
-                                                </Link>
+                                                <div className={styles.actions}>
+                                                    <Link
+                                                        to={`/empresa/editar/${enterprise.idEnterprise}`}
+                                                        className={styles.editLink}
+                                                    >
+                                                        <Pencil className={styles.editIcon}/>
+                                                        Editar
+                                                    </Link>
+                                                    <button
+                                                        type="button"
+                                                        className={styles.deleteButton}
+                                                        onClick={() =>
+                                                            handleDeleteEnterprise(
+                                                                enterprise.idEnterprise,
+                                                                deleteEnterprise
+                                                            )
+                                                        }
+                                                        aria-label={`Excluir empresa ${enterprise.legalName}`}
+                                                    >
+                                                        <Trash2 className={styles.deleteIcon}/>
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))}
