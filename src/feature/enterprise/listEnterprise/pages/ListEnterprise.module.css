@@ -114,6 +114,18 @@
     font-size: 0.9em;
 }
 
+
+.table th:not(:last-child),
+.table td:not(:last-child){
+    text-align: left;
+}
+
+.table th:last-child,
+.table td:last-child{
+    text-align: right;
+}
+
+
 .table th{
     background-color: var(--tertiary-color);
     color: var(--title-color);
@@ -122,6 +134,10 @@
 
 .table tbody tr:last-child td{
     border-bottom: none;
+}
+
+.alternativePosition{
+    text-align: center !important;
 }
 
 .companyName{
@@ -142,7 +158,8 @@
 .actions{
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 8px;
 }
 
 .editLink{
@@ -152,6 +169,11 @@
     color: var(--primary-color);
     font-weight: 550;
     text-decoration: none;
+    border: 1px solid;
+    padding: 0 12px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--contrast-secondary-color);
 }
 
 .editLink:hover{
@@ -167,20 +189,37 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 5px;
-    border: none;
-    background-color: transparent;
-    color: #c62828;
+    gap: 7px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--red-details);
+    border-radius: 8px;
+    background-color: var(--red-hover);
+    color: var(--red-color);
+    font-size: 0.9em;
+    font-weight: 550;
     cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .deleteButton:hover{
-    color: #8e0000;
+    background-color: var(--red-details);
+    color: var(--contrast-primary-color);
+}
+
+.deleteButton:active{
+    transform: scale(0.96);
+}
+
+.deleteButton:focus-visible{
+    outline: 3px solid rgba(211, 62, 62, 0.35);
+    outline-offset: 2px;
 }
 
 .deleteIcon{
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 }
 
 .emptyState{

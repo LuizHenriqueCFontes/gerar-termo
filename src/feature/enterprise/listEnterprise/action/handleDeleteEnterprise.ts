@@ -3,7 +3,7 @@ import { executeWithToast } from "../../../../utils/toast";
 
 export async function handleDeleteEnterprise(idEnterprise: string, deleteEnterprise: (idEnterprise: string) => Promise<void>): Promise<void> {
 
-    const confirmed = await confirmAction("Excluir categoria", "Você deseja excluir essa categoria?");
+    const confirmed = await confirmAction("Excluir empresa", "Você deseja excluir essa empresa?");
 
     if(!confirmed) return;
     

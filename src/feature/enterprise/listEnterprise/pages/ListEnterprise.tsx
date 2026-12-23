@@ -71,8 +71,8 @@ export default function ListEnterprise() {
                                 <thead>
                                     <tr>
                                         <th scope="col">Razão Social</th>
-                                        <th scope="col">CNPJ</th>
-                                        <th scope="col">Ações</th>
+                                        <th scope="col" className={styles.alternativePosition}>CNPJ</th>
+                                        <th scope="col" className={styles.alternativePosition}>Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -84,7 +84,7 @@ export default function ListEnterprise() {
                                                     {enterprise.legalName}
                                                 </span>
                                             </td>
-                                            <td>{enterprise.cnpj}</td>
+                                            <td className={styles.alternativePosition}>{enterprise.cnpj}</td>
                                             <td>
                                                 <div className={styles.actions}>
                                                     <Link
@@ -106,6 +106,7 @@ export default function ListEnterprise() {
                                                         aria-label={`Excluir empresa ${enterprise.legalName}`}
                                                     >
                                                         <Trash2 className={styles.deleteIcon}/>
+                                                        <span>Excluir</span>
                                                     </button>
                                                 </div>
                                             </td>
