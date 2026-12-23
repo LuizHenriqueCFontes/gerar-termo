@@ -1,0 +1,318 @@
+.container{
+    padding: 15px;
+    max-width: 1500px;
+}
+
+.header{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.titleContainer{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.iconContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--details-background);
+}
+
+.titleIcon{
+    width: 29px;
+    height: 29px;
+    color: var(--details-color);
+}
+
+.title{
+    color: var(--title-color);
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.description{
+    color: var(--informations-color);
+    font-size: 0.9em;
+    font-weight: 470;
+}
+
+.createLink,
+.emptyLink{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+    padding: 12px 15px;
+    background-color: var(--primary-color);
+    color: var(--contrast-primary-color);
+    font-size: 0.9em;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.createLink:hover,
+.emptyLink:hover{
+    background-color: var(--alternative-color);
+}
+
+.createIcon{
+    width: 19px;
+    height: 19px;
+}
+
+.divider{
+    border-top: 1px solid var(--border-color);
+    margin: 17px 0;
+}
+
+.listHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.listTitle{
+    color: var(--title-color);
+    font-size: 1.05em;
+}
+
+.count{
+    color: var(--informations-color);
+    font-size: 0.85em;
+}
+
+.tableContainer{
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background-color: var(--contrast-primary-color);
+}
+
+.table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th,
+.table td{
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--informations-color);
+    font-size: 0.9em;
+}
+
+
+.table th:not(:last-child),
+.table td:not(:last-child){
+    text-align: left;
+}
+
+.table th:last-child,
+.table td:last-child{
+    text-align: right;
+}
+
+
+.table th{
+    background-color: var(--tertiary-color);
+    color: var(--title-color);
+    font-weight: 600;
+}
+
+.table tbody tr:last-child td{
+    border-bottom: none;
+}
+
+.alternativePosition{
+    text-align: center !important;
+}
+
+.companyName{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--title-color);
+    font-weight: 550;
+}
+
+.rowIcon{
+    width: 18px;
+    height: 18px;
+    color: var(--details-color);
+    flex-shrink: 0;
+}
+
+.actions{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.editLink{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary-color);
+    font-weight: 550;
+    text-decoration: none;
+    border: 1px solid;
+    padding: 0 12px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--contrast-secondary-color);
+}
+
+.editLink:hover{
+    color: var(--alternative-color);
+}
+
+.editIcon{
+    width: 16px;
+    height: 16px;
+}
+
+.deleteButton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--red-details);
+    border-radius: 8px;
+    background-color: var(--red-hover);
+    color: var(--red-color);
+    font-size: 0.9em;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.deleteButton:hover{
+    background-color: var(--red-details);
+    color: var(--contrast-primary-color);
+}
+
+.deleteButton:active{
+    transform: scale(0.96);
+}
+
+.deleteButton:focus-visible{
+    outline: 3px solid rgba(211, 62, 62, 0.35);
+    outline-offset: 2px;
+}
+
+.deleteIcon{
+    width: 18px;
+    height: 18px;
+}
+
+.emptyState{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 7px;
+    text-align: center;
+}
+
+.emptyIconContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background-color: var(--details-background);
+}
+
+.emptyIcon{
+    width: 26px;
+    height: 26px;
+    color: var(--details-color);
+}
+
+.emptyTitle{
+    margin-bottom: 7px;
+    color: var(--title-color);
+    font-size: 1.05em;
+}
+
+.emptyDescription{
+    margin-bottom: 18px;
+    color: var(--informations-color);
+    font-size: 0.9em;
+}
+
+.pagination{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.paginationButton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--contrast-primary-color);
+    color: var(--primary-color);
+    font-size: 0.85em;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.paginationButton:hover:not(:disabled){
+    background-color: var(--tertiary-color);
+}
+
+.paginationButton:disabled{
+    color: var(--informations-color);
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.paginationIcon{
+    width: 17px;
+    height: 17px;
+}
+
+.paginationInfo{
+    color: var(--informations-color);
+    font-size: 0.85em;
+    text-align: center;
+}
+
+@media screen and (min-width: 768px){
+    .header{
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .createLink{
+        flex-shrink: 0;
+    }
+}
